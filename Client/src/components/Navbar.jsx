@@ -5,6 +5,8 @@ import axios from "axios";
 import { toast } from "react-toastify";
 
 export default function Navbar() {
+    axios.defaults.withCredentials = true;
+
     const navigate = useNavigate();
 
     const [open, setOpen] = useState(false);
@@ -15,8 +17,9 @@ export default function Navbar() {
     const navLinks = ["About", "Hikes", "Equipment", "Stories", "Contact"];
 
     const sendVerifyEmail = async () => {
+        // console.log("verify button clicked");
+        
         try {
-            axios.defaults.withCredentials = true;
             const { data } = await axios.post(backendUrl + '/api/auth/send-verify-otp');
 
             if (data.success) {
@@ -49,8 +52,8 @@ export default function Navbar() {
             <div className="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
                 {/* Logo */}
                 <div className="text-2xl font-bold tracking-wide text-white">
-                    <Link to="/" style={{fontFamily: "cursive"}}>
-                        <span style={{fontFamily: "cursive"}} className="text-[#f5c16c] cursor-pointer">Call</span>Mountain
+                    <Link to="/" style={{ fontFamily: "cursive" }}>
+                        <span style={{ fontFamily: "cursive" }} className="text-[#f5c16c] cursor-pointer">Call</span>Mountain
                     </Link>
                 </div>
 
